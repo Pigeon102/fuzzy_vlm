@@ -1,0 +1,7 @@
+datasets>=2.20.0
+transformers>=4.49.0
+accelerate>=0.34.0
+pillow>=10.0.0
+torch>=2.1.0
+sentencepiece>=0.1.99
+protobuf>=4.25.0
