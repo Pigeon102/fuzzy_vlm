@@ -1,4 +1,4 @@
-# ChartQA Fuzzy Pipeline (LLaVA-1.5-7B / Qwen-VL core)
+# ChartQA Fuzzy Pipeline (LLaVA-1.5-7B / Qwen-VL / Idefics2-8B)
 
 Pipeline:
 
@@ -13,6 +13,7 @@ Pipeline:
 This starter code is designed around:
 - `llava-hf/llava-1.5-7b-hf`
 - a Qwen-VL style checkpoint path that works with `AutoModelForVision2Seq`
+- `HuggingFaceM4/idefics2-8b`
 
 Because Qwen-VL checkpoints can differ by release, the safest usage is to pass your exact local or HF model path with `--model-name-or-path`.
 
@@ -50,6 +51,19 @@ python -m chartqa_fuzzy.main \
   --model-name-or-path /path/to/your/qwen-vl-checkpoint \
   --device cuda \
   --out outputs/qwen_preds.jsonl
+```
+
+## Run with Idefics2-8B
+
+```bash
+python -m chartqa_fuzzy.main \
+  --dataset lmms-lab/ChartQA \
+  --split test \
+  --limit 20 \
+  --extractor idefics2 \
+  --model-name-or-path HuggingFaceM4/idefics2-8b \
+  --device cuda \
+  --out outputs/idefics2_preds.jsonl
 ```
 
 ## Notes
